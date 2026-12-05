@@ -11,26 +11,26 @@ Awaji or Gold Coast? ACNS terminology from 2012 or 2021? Whose minimum EEG stand
 
 ## Why it exists
 
-I built Neuronara for my partner, a clinical neurophysiologist. Her day involves questions like the ones above. The
-answer is usually in a society document she knows exists but has to dig out, often in a different country's version.
-She is its first user, and the tool is in a **feedback loop** with her:
+Neuronara was built for two clinical neurophysiologists, one in the UK NHS and one in Spain. Their day involves
+questions like the ones above. The answer is usually in a society document they know exists but have to dig out, often
+in a different country's version. They are its first users, and the tool is in a **feedback loop** with them:
 
-1. She asks it real questions from her work.
+1. They ask it real questions from their work.
 2. Every miss gets written down: a wrong or missing document, a dead link, an acronym read with another specialty's
    meaning, a ranking that puts a superseded standard first.
 3. The miss becomes a fix in code or data, plus a question in the evaluation set (`evals/`), so it stays fixed.
 4. New evaluation questions are written after each round of tuning and scored once before anything is changed. The
    score reported is that first look, not the best score after tuning (see [Languages and how well it works](#languages-and-how-well-it-works)).
 
-It is a working tool for one clinician, not a product with customers. [docs/POSITIONING.md](docs/POSITIONING.md)
+It is a working tool for two clinicians, not a product with customers. [docs/POSITIONING.md](docs/POSITIONING.md)
 covers what it would take to grow beyond that.
 
 ## Status
 
 | | |
 |---|---|
-| Users | One clinical neurophysiologist, plus anyone who finds the live site |
-| Stage | Feedback loop with its first user; library and retrieval checks improve each round |
+| Users | Two clinical neurophysiologists (UK NHS and Spain), plus anyone who finds the live site |
+| Stage | Feedback loop with its first users; library and retrieval checks improve each round |
 | Measured | Retrieval and literature quality, per language, on held-out question sets (`npm run eval`) |
 | Not yet measured | Clinical correctness of the ranking: that needs a clinician to read the results |
 | Authorship | Vibe-coded: specified and tested by me (Javier Ponz), written by AI coding agents. Every link and source is checked against the real page by `npm run verify:links` |
