@@ -33,13 +33,13 @@ covers what it would take to grow beyond that.
 | Stage | Feedback loop with its first users; library and retrieval checks improve each round |
 | Measured | Retrieval and literature quality, per language, on held-out question sets (`npm run eval`) |
 | Not yet measured | Clinical correctness of the ranking: that needs a clinician to read the results |
-| Authorship | Vibe-coded: specified and tested by me (Javier Ponz), written by AI coding agents. Every link and source is checked against the real page by `npm run verify:links` |
+| Authorship | Specified and tested by Javier Ponz, written by AI coding agents. Every link and source is checked against the real page by `npm run verify:links` |
 
 ## How this was made
 
-I'm a vibe coder. I decide what to build, write the spec and the rules it has to follow, and test the result until it
-does what I said. AI coding agents write the code; I don't write code by hand. Commits under my name were made by an
-agent working for me.
+Built with AI coding agents from natural-language specifications. The author decides what to build, writes the spec and
+the rules it has to follow, and tests the result; the agents write the code, and commits under the author's name were
+made by those agents. Every change is tested (`npm test`) and every link verified (`npm run verify:links`).
 
 ## Quick start
 
@@ -92,7 +92,7 @@ Add `{"q": "<exact title>", "soc": ["ACNS"], "mod": ["EEG"], "type": "criteria|t
 
 ### Why filtering runs in the browser
 
-The curated library ships with the page as about 60 KB of JSON. Search, modality scope and region ordering run client-side, instantly and with no request, using the same `lib/search.ts` the server uses for `/api/search`. The server is called only to search the literature. Move library filtering behind an API when either (a) the library reaches thousands of documents, or (b) it includes licensed content that can't be shipped to the browser, which will happen with the paid connectors.
+The curated library ships with the page as about 47 KB of gzipped JSON. Search, modality scope and region ordering run client-side, instantly and with no request, using the same `lib/search.ts` the server uses for `/api/search`. The server is called only to search the literature. Move library filtering behind an API when either (a) the library reaches thousands of documents, or (b) it includes licensed content that can't be shipped to the browser, which will happen with the paid connectors.
 
 ## Link integrity
 
@@ -117,8 +117,9 @@ Measured with `npm run eval` (`evals/README.md`). Scores are retrieval + literat
 | First held-out set (glossary only) | 88 | 51 |
 | Fresh set, after adding cognates and a wider glossary | 90 | 65 |
 | Fresh set, after fixing two bugs in the "unknown vocabulary" rule | 84 | 87 |
+| `heldout5`: names their abstract never uses (2026-11-10), retrieval only | 96 | 76 |
 
-Read the first row as the honest one for any new Spanish phrasing: a hand-written glossary does not generalise, which is why cognates were added. After tuning, all four sets score 89-100 in English and 87-93 in Spanish, but those sets have been used to tune and overstate how it will do on new questions. The ceiling is spelling: a Spanish word that isn't a cognate and isn't in the glossary ("agujas", "codo") is dropped until someone adds it. Letting an LLM rewrite the query would fix that, but it would put a model and its cost back on the server.
+Read the first and last rows as first-look scores for new phrasing: a hand-written glossary does not generalise, which is why cognates were added. After tuning, all four sets score 89-100 in English and 87-93 in Spanish, but those sets have been used to tune and overstate how it will do on new questions. The ceiling is spelling: a Spanish word that isn't a cognate and isn't in the glossary ("agujas", "codo") is dropped until someone adds it. Letting an LLM rewrite the query would fix that, but it would put a model and its cost back on the server.
 
 **Answers are not measured, because Neuronara writes none:** the score covers retrieval and literature only. Correctness of the ranking still needs a clinician reading the results.
 

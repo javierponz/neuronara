@@ -20,7 +20,7 @@ Results are written to `evals/results/` (git-ignored) with every answer, so fail
 | File | Topics | Purpose |
 |---|---|---|
 | `questions.json` | 19 × EN/ES | The set the engine was first tuned on. Regression only: a high score here proves little |
-| `heldout.json` | 20 × EN/ES (+4 DE) | Written next, then tuned against too |
+| `heldout.json` | 21 × EN/ES (+4 DE) | Written next, then tuned against too |
 | `heldout2.json` | 14 × EN/ES | Written next; its failures were read and fixed, so it is no longer clean either |
 | `heldout3.json` | 12 × EN/ES | **Written after all tuning and scored once, before any fix.** This is the honest generalisation number |
 | `heldout4.json` | 1 × EN/ES so far | Started 2026-11-10 from misses seen on the live site. Not tuned against yet. First-look score (live, 2026-11-10): EN 85 (answer 63: retrieval right, key facts missing), ES 60 (no answer within the timeout) |
