@@ -5,7 +5,7 @@ export function Footer() {
       <p>Not clinical advice. Neuronara points to published guidance; read the source before acting.</p>
       <p>
         <a href="/llms.txt">llms.txt</a> · <a href="/library.json">library.json</a> ·{" "}
-        <a href="https://github.com/ponzgpt/neuronara" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/javierponz/neuronara" target="_blank" rel="noreferrer">GitHub</a>
       </p>
     </footer>
   );

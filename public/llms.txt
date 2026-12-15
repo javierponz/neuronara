@@ -31,4 +31,4 @@ GET https://neuronara.technoir.cloud/library.json: every curated document (inter
 
 ## Source
 
-https://github.com/ponzgpt/neuronara
+https://github.com/javierponz/neuronara
