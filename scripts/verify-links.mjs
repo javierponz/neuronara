@@ -5,13 +5,23 @@
 //   3. every DOI in the library is registered (doi.org handle API)
 // Exit 1 on a wrong page or a dead link. Network trouble (timeouts) only warns, so a flaky connection can't block a deploy,
 // but a site answering with someone else's page always does.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { SITE_IDENTITY, SOCIETY_SITES, CONNECTORS, VERIFIED_BY_HAND } from "../lib/catalog.ts";
 
 const UA = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/126 Safari/537.36";
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const fails = [], warns = [], ok = [];
 const daysOld = (d) => (Date.now() - new Date(d)) / 864e5;
+
+// 0. internal links: every href="/..." in app/ and components/ must resolve to an app route or a public/ file. Always fails closed.
+const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+const routes = new Set(walk("app").filter((f) => /\/(page|route)\.[jt]sx?$/.test(f)).map((f) => "/" + f.slice(4).replace(/\/?(page|route)\.[jt]sx?$/, "")));
+for (const f of [...walk("app"), ...walk("components")].filter((f) => /\.[jt]sx?$/.test(f)))
+  for (const m of readFileSync(f, "utf8").matchAll(/href[=:]\s*\{?["'`](\/[^"'`#?]*)/g)) {
+    const path = m[1].replace(/\/$/, "") || "/";
+    routes.has(path) || existsSync(join("public", path)) || fails.push(`internal link ${path} in ${f} matches no route or public file`);
+  }
 
 const sites = [
   ...Object.entries(SOCIETY_SITES).map(([k, url]) => ({ k, url, identity: SITE_IDENTITY[k] })),
