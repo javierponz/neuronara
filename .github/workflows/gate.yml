@@ -36,4 +36,4 @@ jobs:
       contents: read
       pull-requests: write
       issues: write
-    uses: javierponz/syl-scripts/.github/workflows/merge-danger.yml@main
+    uses: ./.github/workflows/merge-danger.yml
